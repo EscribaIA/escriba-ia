@@ -29,7 +29,7 @@ Claude crea `docs/decisiones/0001-usar-postgresql-en-vez-de-mongodb.md` y actual
 **Windows (PowerShell):**
 
 ```powershell
-git clone https://github.com/escribaia/escriba-ia.git
+git clone https://github.com/EscribaIA/escriba-ia.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse -Force ".\escribaia\skills\*" "$HOME\.claude\skills\"
 ```
@@ -37,7 +37,7 @@ Copy-Item -Recurse -Force ".\escribaia\skills\*" "$HOME\.claude\skills\"
 **macOS / Linux:**
 
 ```bash
-git clone https://github.com/escribaia/escriba-ia.git
+git clone https://github.com/EscribaIA/escriba-ia.git
 mkdir -p ~/.claude/skills
 cp -R ./escriba-ia/skills/* ~/.claude/skills/
 ```
@@ -58,6 +58,8 @@ Abre una sesión nueva de Claude Code y escribe `/decision-arquitectura`, o simp
 Probado en una API real de .NET con 127 endpoints: los documentó todos, sin inventar rutas y sin copiar secretos.
 
 **👉 [Obtener Escriba IA completo](https://roaventure26.gumroad.com/l/escriba-ia)** · USD 19, proyectos ilimitados, actualizaciones gratis.
+
+Más información: [escribaia.com](https://escribaia.com) · Contacto: info@escribaia.com
 
 ---
 
