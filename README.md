@@ -1,0 +1,76 @@
+# Escriba IA · Skills de Claude Code para documentar proyectos (en español)
+
+Skills listas para instalar en [Claude Code](https://claude.com/claude-code) que leen tu código real y escriben la documentación que nunca hay tiempo de hacer.
+
+Este repositorio trae **una skill gratis** para que pruebes el método. El kit completo trae 6.
+
+*[English below](#english)*
+
+## Skill gratis: `decision-arquitectura`
+
+Registra tus decisiones técnicas como **ADR** (Architecture Decision Records): contexto, opciones evaluadas, decisión, costos aceptados y estado. Los numera, mantiene un índice y enlaza las decisiones que reemplazan a otras.
+
+Dentro de seis meses vas a saber exactamente **por qué** elegiste cada cosa.
+
+**Pídela así:**
+
+```
+Documenta por qué elegimos PostgreSQL en vez de MongoDB
+```
+
+```
+Deja registro de la decisión de usar colas para los webhooks
+```
+
+Claude crea `docs/decisiones/0001-usar-postgresql-en-vez-de-mongodb.md` y actualiza el índice.
+
+## Instalación (1 minuto)
+
+**Windows (PowerShell):**
+
+```powershell
+git clone https://github.com/escribaia/escriba-ia.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force ".\escribaia\skills\*" "$HOME\.claude\skills\"
+```
+
+**macOS / Linux:**
+
+```bash
+git clone https://github.com/escribaia/escriba-ia.git
+mkdir -p ~/.claude/skills
+cp -R ./escriba-ia/skills/* ~/.claude/skills/
+```
+
+Abre una sesión nueva de Claude Code y escribe `/decision-arquitectura`, o simplemente pide que documentes una decisión.
+
+## ¿Te sirvió? El kit completo trae 6 skills
+
+| Skill | Qué hace |
+|---|---|
+| `diagramas-arquitectura` | Diagramas Mermaid desde el código: contexto, C4, secuencia, entidad-relación, despliegue |
+| `readme-pro` | README completo con cada comando verificado contra el repositorio |
+| `documentar-api` | Referencia de API: endpoints, ejemplos curl, errores, webhooks y OpenAPI |
+| `informe-avance` | Informe semanal o mensual en lenguaje de negocio a partir de git |
+| `decision-arquitectura` | Esta misma skill |
+| `onboarding-dev` | Guía para que un dev nuevo levante el proyecto el primer día |
+
+Probado en una API real de .NET con 127 endpoints: los documentó todos, sin inventar rutas y sin copiar secretos.
+
+**👉 [Obtener Escriba IA completo](https://roaventure26.gumroad.com/l/escriba-ia)** · USD 19, proyectos ilimitados, actualizaciones gratis.
+
+---
+
+## English
+
+**Escriba IA** is a set of Claude Code skills that read your actual codebase and write your documentation, in Spanish. This repo includes one free skill, `decision-arquitectura`, which records Architecture Decision Records (context, options, decision, trade-offs, status) in `docs/decisiones/` with a numbered index.
+
+Install it by copying `skills/` into `~/.claude/skills/` (see the commands above), then ask Claude to document a technical decision.
+
+The [full kit](https://roaventure26.gumroad.com/l/escriba-ia) adds architecture diagrams (Mermaid), README, API reference, progress reports from git, and an onboarding guide.
+
+---
+
+Licencia de este repositorio: MIT (ver `LICENSE`). El kit completo tiene su propia licencia.
+
+Claude y Claude Code son marcas de Anthropic. Escriba IA es un proyecto independiente.
