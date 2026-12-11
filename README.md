@@ -24,6 +24,22 @@ Deja registro de la decisión de usar colas para los webhooks
 
 Claude crea `docs/decisiones/0001-usar-postgresql-en-vez-de-mongodb.md` y actualiza el índice.
 
+## Ejemplo de resultado
+
+Con el pedido *"Deja registro de la decisión de usar colas para los webhooks"*, en un proyecto ficticio de comercio electrónico, la skill generó esto (fragmento):
+
+> **0003. Usar una cola para procesar los webhooks de pago**
+>
+> **Estado:** Aceptada · **Fecha:** 2026-11-18
+>
+> **Contexto:** la pasarela espera un `200` en menos de 5 segundos. En los picos, el proceso tarda entre 6 y 9 segundos, la pasarela reintenta y se aplican pagos dos veces.
+>
+> **Decisión:** el endpoint valida la firma, encola el evento y responde `200`. Un worker procesa cada evento de forma idempotente usando el `id` de la pasarela.
+>
+> **Costos aceptados:** un servicio más que operar, pedidos "pendientes" unos segundos y pruebas de integración más complejas.
+
+Ver completos: [el ADR](ejemplos/docs/decisiones/0003-usar-cola-para-procesar-webhooks-de-pago.md) y [el índice](ejemplos/docs/decisiones/README.md), donde la decisión anterior queda marcada como reemplazada en vez de borrarse.
+
 ## Instalación (1 minuto)
 
 **Windows (PowerShell):**
