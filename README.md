@@ -2,7 +2,7 @@
 
 Skills listas para instalar en [Claude Code](https://claude.com/claude-code) que leen tu código real y escriben la documentación que nunca hay tiempo de hacer.
 
-Este repositorio trae **una skill gratis** para que pruebes el método. El kit completo trae 6.
+Este repositorio trae **una skill gratis** para que pruebes el método. El kit completo trae 7.
 
 *[English below](#english)*
 
@@ -60,7 +60,7 @@ cp -R ./escriba-ia/skills/* ~/.claude/skills/
 
 Abre una sesión nueva de Claude Code y escribe `/decision-arquitectura`, o simplemente pide que documentes una decisión.
 
-## ¿Te sirvió? El kit completo trae 6 skills
+## ¿Te sirvió? El kit completo trae 7 skills
 
 | Skill | Qué hace |
 |---|---|
@@ -70,6 +70,7 @@ Abre una sesión nueva de Claude Code y escribe `/decision-arquitectura`, o simp
 | `informe-avance` | Informe semanal o mensual en lenguaje de negocio a partir de git |
 | `decision-arquitectura` | Esta misma skill |
 | `onboarding-dev` | Guía para que un dev nuevo levante el proyecto el primer día |
+| `revisar-seguridad` | Revisión de seguridad de todo el proyecto en lenguaje sencillo: qué está bien, qué falta y qué cambiar, por urgencia |
 
 Probado en una API real de .NET con 127 endpoints: los documentó todos, sin inventar rutas y sin copiar secretos.
 
@@ -85,7 +86,7 @@ Más información: [escribaia.com](https://escribaia.com) · Contacto: info@escr
 
 Install it by copying `skills/` into `~/.claude/skills/` (see the commands above), then ask Claude to document a technical decision.
 
-The [full kit](https://roaventure26.gumroad.com/l/escriba-ia) adds architecture diagrams (Mermaid), README, API reference, progress reports from git, and an onboarding guide.
+The [full kit](https://roaventure26.gumroad.com/l/escriba-ia) adds architecture diagrams (Mermaid), README, API reference, progress reports from git, an onboarding guide, and a plain-language security review.
 
 ---
 
