@@ -78,7 +78,7 @@ Tested on a real .NET API with 127 endpoints: it documented all of them without 
 
 It comes as two Claude Code plugins, one in English and one in Spanish.
 
-**👉 [Get the full Escriba IA kit](https://roaventure26.gumroad.com/l/escriba-ia)** · USD 10, unlimited projects, free updates.
+**👉 [Get the full Escriba IA kit](https://roaventure26.gumroad.com/l/escriba-ia)** · USD 10 one-time payment, no subscription. Unlimited projects, free updates.
 
 More at [escribaia.com](https://escribaia.com) · Contact: info@escribaia.com
 
@@ -124,7 +124,7 @@ Abre una sesión nueva de Claude Code y escribe `/decision-arquitectura`, o simp
 
 Trae 7 skills: diagramas de arquitectura, README, documentación de API, informe de avance, registro de decisiones, guía de onboarding y una revisión de seguridad en lenguaje sencillo. Viene como dos plugins de Claude Code, uno en español y otro en inglés.
 
-**👉 [Obtener Escriba IA completo](https://roaventure26.gumroad.com/l/escriba-ia)** · USD 10, proyectos ilimitados, actualizaciones gratis.
+**👉 [Obtener Escriba IA completo](https://roaventure26.gumroad.com/l/escriba-ia)** · USD 10 en un solo pago, sin mensualidad. Proyectos ilimitados, actualizaciones gratis.
 
 Más información: [escribaia.com](https://escribaia.com) · Contacto: info@escribaia.com
 
