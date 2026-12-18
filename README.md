@@ -1,92 +1,46 @@
-# Escriba IA · Skills de Claude Code para documentar proyectos (español + English)
+# Escriba IA · Claude Code skills to document your projects (English + Español)
 
-Skills listas para instalar en [Claude Code](https://claude.com/claude-code) que leen tu código real y escriben la documentación que nunca hay tiempo de hacer.
+Ready-to-install skills for [Claude Code](https://claude.com/claude-code) that read your actual code and write the documentation there's never time for.
 
-Este repositorio trae **una skill gratis** para que pruebes el método. El kit completo trae 7.
+This repository has **one free skill** so you can try the approach. The full kit has 7.
 
-*[English below](#english) · Available in English and Spanish*
+*[Versión en español más abajo](#español)*
 
-## Skill gratis: `decision-arquitectura`
+## Free skill: `decision-records`
 
-Registra tus decisiones técnicas como **ADR** (Architecture Decision Records): contexto, opciones evaluadas, decisión, costos aceptados y estado. Los numera, mantiene un índice y enlaza las decisiones que reemplazan a otras.
+Records your technical decisions as **ADRs** (Architecture Decision Records): context, options considered, decision, accepted trade-offs and status. It numbers them, keeps an index and links decisions that supersede older ones.
 
-Dentro de seis meses vas a saber exactamente **por qué** elegiste cada cosa.
+Six months from now you'll know exactly **why** you chose each thing.
 
-**Pídela así:**
-
-```
-Documenta por qué elegimos PostgreSQL en vez de MongoDB
-```
+**Ask for it like this:**
 
 ```
-Deja registro de la decisión de usar colas para los webhooks
+Document why we chose PostgreSQL over MongoDB
 ```
 
-Claude crea `docs/decisiones/0001-usar-postgresql-en-vez-de-mongodb.md` y actualiza el índice.
+```
+Record the decision to use a queue for the payment webhooks
+```
 
-## Ejemplo de resultado
+Claude creates `docs/decisions/0001-use-postgresql-instead-of-mongodb.md` and updates the index.
 
-Con el pedido *"Deja registro de la decisión de usar colas para los webhooks"*, en un proyecto ficticio de comercio electrónico, la skill generó esto (fragmento):
+## Example output
 
-> **0003. Usar una cola para procesar los webhooks de pago**
+For the request *"Record the decision to use a queue for the payment webhooks"*, on a fictional e-commerce project, the skill produced this (excerpt):
+
+> **0003. Use a queue to process payment webhooks**
 >
-> **Estado:** Aceptada · **Fecha:** 2026-11-18
+> **Status:** Accepted · **Date:** 2026-11-18
 >
-> **Contexto:** la pasarela espera un `200` en menos de 5 segundos. En los picos, el proceso tarda entre 6 y 9 segundos, la pasarela reintenta y se aplican pagos dos veces.
+> **Context:** the payment gateway expects a `200` in under 5 seconds. At peak times processing takes 6 to 9 seconds, the gateway retries and payments get applied twice.
 >
-> **Decisión:** el endpoint valida la firma, encola el evento y responde `200`. Un worker procesa cada evento de forma idempotente usando el `id` de la pasarela.
+> **Decision:** the endpoint verifies the signature, queues the event and returns `200`. A worker processes each event idempotently using the gateway's event `id`.
 >
-> **Costos aceptados:** un servicio más que operar, pedidos "pendientes" unos segundos y pruebas de integración más complejas.
+> **Accepted costs:** one more service to run, orders showing "pending" for a few seconds, and more complex integration tests.
 
-Ver completos: [el ADR](ejemplos/docs/decisiones/0003-usar-cola-para-procesar-webhooks-de-pago.md) y [el índice](ejemplos/docs/decisiones/README.md), donde la decisión anterior queda marcada como reemplazada en vez de borrarse.
+The full example is in Spanish, because it was generated in a Spanish conversation (the skill answers in the language you talk to it in): [the ADR](ejemplos/docs/decisiones/0003-usar-cola-para-procesar-webhooks-de-pago.md) and [the index](ejemplos/docs/decisiones/README.md), where the previous decision is marked as superseded instead of deleted.
 
-## Instalación (1 minuto)
-
-**Windows (PowerShell):**
-
-```powershell
-git clone https://github.com/EscribaIA/escriba-ia.git
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force ".\escriba-ia\es\skills\*" "$HOME\.claude\skills\"
-```
-
-**macOS / Linux:**
-
-```bash
-git clone https://github.com/EscribaIA/escriba-ia.git
-mkdir -p ~/.claude/skills
-cp -R ./escriba-ia/es/skills/* ~/.claude/skills/
-```
-
-Abre una sesión nueva de Claude Code y escribe `/decision-arquitectura`, o simplemente pide que documentes una decisión. La skill responde en el idioma en que le hablas.
-
-¿Prefieres las instrucciones en inglés? Instala `en/skills` en lugar de `es/skills` (no instales las dos).
-
-## ¿Te sirvió? El kit completo trae 7 skills
-
-| Skill | Qué hace |
-|---|---|
-| `diagramas-arquitectura` | Diagramas Mermaid desde el código: contexto, C4, secuencia, entidad-relación, despliegue |
-| `readme-pro` | README completo con cada comando verificado contra el repositorio |
-| `documentar-api` | Referencia de API: endpoints, ejemplos curl, errores, webhooks y OpenAPI |
-| `informe-avance` | Informe semanal o mensual en lenguaje de negocio a partir de git |
-| `decision-arquitectura` | Esta misma skill |
-| `onboarding-dev` | Guía para que un dev nuevo levante el proyecto el primer día |
-| `revisar-seguridad` | Revisión de seguridad de todo el proyecto en lenguaje sencillo: qué está bien, qué falta y qué cambiar, por urgencia |
-
-Probado en una API real de .NET con 127 endpoints: los documentó todos, sin inventar rutas y sin copiar secretos.
-
-**👉 [Obtener Escriba IA completo](https://roaventure26.gumroad.com/l/escriba-ia)** · USD 19, proyectos ilimitados, actualizaciones gratis.
-
-Más información: [escribaia.com](https://escribaia.com) · Contacto: info@escribaia.com
-
----
-
-## English
-
-**Escriba IA** is a set of Claude Code skills that read your actual codebase and write your documentation. This repo includes one free skill, available in English (`en/skills/decision-records`) and Spanish (`es/skills/decision-arquitectura`). It records Architecture Decision Records: context, options considered, decision, mandatory trade-offs and status, with a numbered index. When a decision changes, the old record is marked as superseded instead of deleted.
-
-### Install (1 minute)
+## Install (1 minute)
 
 **Windows (PowerShell):**
 
@@ -104,12 +58,78 @@ mkdir -p ~/.claude/skills
 cp -R ./escriba-ia/en/skills/* ~/.claude/skills/
 ```
 
-Install only one language folder. Then open a new Claude Code session and type `/decision-records`, or just ask: "Document why we chose PostgreSQL over MongoDB". The skill answers in the language you talk to it in.
+Open a new Claude Code session and type `/decision-records`, or just ask Claude to document a decision. The skill answers in the language you talk to it in.
 
-The [full kit](https://roaventure26.gumroad.com/l/escriba-ia) (USD 19, English and Spanish) adds architecture diagrams (Mermaid), README, API reference, progress reports from git, an onboarding guide, and a plain-language security checkup. More at [escribaia.com](https://escribaia.com).
+Prefer the instructions in Spanish? Install `es/skills` instead of `en/skills` (don't install both).
+
+## Found it useful? The full kit has 7 skills
+
+| Skill | What it does |
+|---|---|
+| `architecture-diagrams` | Mermaid diagrams from the code: context, C4, sequence, entity-relationship, deployment |
+| `readme-pro` | A complete README with every command verified against the repository |
+| `api-docs` | API reference: endpoints, curl examples, errors, webhooks and OpenAPI |
+| `progress-report` | Weekly or monthly report in business language, from git |
+| `decision-records` | This same skill |
+| `dev-onboarding` | A guide so a new dev can run the project on day one |
+| `security-checkup` | Security review of the whole project in plain language: what's good, what's missing and what to change, by urgency |
+
+Tested on a real .NET API with 127 endpoints: it documented all of them without inventing a single route or copying secrets.
+
+It comes as two Claude Code plugins, one in English and one in Spanish.
+
+**👉 [Get the full Escriba IA kit](https://roaventure26.gumroad.com/l/escriba-ia)** · USD 19, unlimited projects, free updates.
+
+More at [escribaia.com](https://escribaia.com) · Contact: info@escribaia.com
 
 ---
 
-Licencia de este repositorio: MIT (ver `LICENSE`). El kit completo tiene su propia licencia. · This repo is MIT licensed; the full kit has its own license.
+## Español
 
-Claude y Claude Code son marcas de Anthropic. Escriba IA es un proyecto independiente.
+**Escriba IA** son skills listas para instalar en Claude Code que leen tu código real y escriben la documentación que nunca hay tiempo de hacer. Este repositorio trae **una skill gratis** para que pruebes el método, en español (`es/skills/decision-arquitectura`) y en inglés (`en/skills/decision-records`).
+
+### Skill gratis: `decision-arquitectura`
+
+Registra tus decisiones técnicas como **ADR**: contexto, opciones evaluadas, decisión, costos aceptados y estado. Los numera, mantiene un índice y, cuando una decisión cambia, marca la anterior como reemplazada en vez de borrarla.
+
+**Pídela así:**
+
+```
+Documenta por qué elegimos PostgreSQL en vez de MongoDB
+```
+
+Claude crea `docs/decisiones/0001-usar-postgresql-en-vez-de-mongodb.md` y actualiza el índice. Mira un ejemplo completo en [ejemplos/docs/decisiones](ejemplos/docs/decisiones/README.md).
+
+### Instalación (1 minuto)
+
+**Windows (PowerShell):**
+
+```powershell
+git clone https://github.com/EscribaIA/escriba-ia.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force ".\escriba-ia\es\skills\*" "$HOME\.claude\skills\"
+```
+
+**macOS / Linux:**
+
+```bash
+git clone https://github.com/EscribaIA/escriba-ia.git
+mkdir -p ~/.claude/skills
+cp -R ./escriba-ia/es/skills/* ~/.claude/skills/
+```
+
+Abre una sesión nueva de Claude Code y escribe `/decision-arquitectura`, o simplemente pide que documentes una decisión. Instala solo una carpeta de idioma, no las dos.
+
+### El kit completo
+
+Trae 7 skills: diagramas de arquitectura, README, documentación de API, informe de avance, registro de decisiones, guía de onboarding y una revisión de seguridad en lenguaje sencillo. Viene como dos plugins de Claude Code, uno en español y otro en inglés.
+
+**👉 [Obtener Escriba IA completo](https://roaventure26.gumroad.com/l/escriba-ia)** · USD 19, proyectos ilimitados, actualizaciones gratis.
+
+Más información: [escribaia.com](https://escribaia.com) · Contacto: info@escribaia.com
+
+---
+
+This repo is MIT licensed (see `LICENSE`); the full kit has its own license. · Licencia de este repositorio: MIT; el kit completo tiene su propia licencia.
+
+Claude and Claude Code are trademarks of Anthropic. Escriba IA is an independent project. · Claude y Claude Code son marcas de Anthropic. Escriba IA es un proyecto independiente.
