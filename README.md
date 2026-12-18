@@ -1,10 +1,10 @@
-# Escriba IA · Skills de Claude Code para documentar proyectos (en español)
+# Escriba IA · Skills de Claude Code para documentar proyectos (español + English)
 
 Skills listas para instalar en [Claude Code](https://claude.com/claude-code) que leen tu código real y escriben la documentación que nunca hay tiempo de hacer.
 
 Este repositorio trae **una skill gratis** para que pruebes el método. El kit completo trae 7.
 
-*[English below](#english)*
+*[English below](#english) · Available in English and Spanish*
 
 ## Skill gratis: `decision-arquitectura`
 
@@ -47,7 +47,7 @@ Ver completos: [el ADR](ejemplos/docs/decisiones/0003-usar-cola-para-procesar-we
 ```powershell
 git clone https://github.com/EscribaIA/escriba-ia.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force ".\escribaia\skills\*" "$HOME\.claude\skills\"
+Copy-Item -Recurse -Force ".\escriba-ia\es\skills\*" "$HOME\.claude\skills\"
 ```
 
 **macOS / Linux:**
@@ -55,10 +55,12 @@ Copy-Item -Recurse -Force ".\escribaia\skills\*" "$HOME\.claude\skills\"
 ```bash
 git clone https://github.com/EscribaIA/escriba-ia.git
 mkdir -p ~/.claude/skills
-cp -R ./escriba-ia/skills/* ~/.claude/skills/
+cp -R ./escriba-ia/es/skills/* ~/.claude/skills/
 ```
 
-Abre una sesión nueva de Claude Code y escribe `/decision-arquitectura`, o simplemente pide que documentes una decisión.
+Abre una sesión nueva de Claude Code y escribe `/decision-arquitectura`, o simplemente pide que documentes una decisión. La skill responde en el idioma en que le hablas.
+
+¿Prefieres las instrucciones en inglés? Instala `en/skills` en lugar de `es/skills` (no instales las dos).
 
 ## ¿Te sirvió? El kit completo trae 7 skills
 
@@ -82,14 +84,32 @@ Más información: [escribaia.com](https://escribaia.com) · Contacto: info@escr
 
 ## English
 
-**Escriba IA** is a set of Claude Code skills that read your actual codebase and write your documentation, in Spanish. This repo includes one free skill, `decision-arquitectura`, which records Architecture Decision Records (context, options, decision, trade-offs, status) in `docs/decisiones/` with a numbered index.
+**Escriba IA** is a set of Claude Code skills that read your actual codebase and write your documentation. This repo includes one free skill, available in English (`en/skills/decision-records`) and Spanish (`es/skills/decision-arquitectura`). It records Architecture Decision Records: context, options considered, decision, mandatory trade-offs and status, with a numbered index. When a decision changes, the old record is marked as superseded instead of deleted.
 
-Install it by copying `skills/` into `~/.claude/skills/` (see the commands above), then ask Claude to document a technical decision.
+### Install (1 minute)
 
-The [full kit](https://roaventure26.gumroad.com/l/escriba-ia) adds architecture diagrams (Mermaid), README, API reference, progress reports from git, an onboarding guide, and a plain-language security review.
+**Windows (PowerShell):**
+
+```powershell
+git clone https://github.com/EscribaIA/escriba-ia.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force ".\escriba-ia\en\skills\*" "$HOME\.claude\skills\"
+```
+
+**macOS / Linux:**
+
+```bash
+git clone https://github.com/EscribaIA/escriba-ia.git
+mkdir -p ~/.claude/skills
+cp -R ./escriba-ia/en/skills/* ~/.claude/skills/
+```
+
+Install only one language folder. Then open a new Claude Code session and type `/decision-records`, or just ask: "Document why we chose PostgreSQL over MongoDB". The skill answers in the language you talk to it in.
+
+The [full kit](https://roaventure26.gumroad.com/l/escriba-ia) (USD 19, English and Spanish) adds architecture diagrams (Mermaid), README, API reference, progress reports from git, an onboarding guide, and a plain-language security checkup. More at [escribaia.com](https://escribaia.com).
 
 ---
 
-Licencia de este repositorio: MIT (ver `LICENSE`). El kit completo tiene su propia licencia.
+Licencia de este repositorio: MIT (ver `LICENSE`). El kit completo tiene su propia licencia. · This repo is MIT licensed; the full kit has its own license.
 
 Claude y Claude Code son marcas de Anthropic. Escriba IA es un proyecto independiente.

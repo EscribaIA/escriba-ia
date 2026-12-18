@@ -7,6 +7,10 @@ description: Registra decisiones técnicas como ADR (Architecture Decision Recor
 
 Un ADR responde dentro de seis meses la pregunta "¿por qué está hecho así?". Es corto, honesto sobre los costos y nunca se borra: si cambia la decisión, se escribe uno nuevo que reemplaza al anterior.
 
+## Idioma
+
+Escribe todo lo que entregues (documentos, títulos, tablas, mensajes en el chat) en el idioma en que te escribe el usuario. Si el usuario te habla en inglés, entrega en inglés aunque estas instrucciones estén en español. Si el proyecto ya tiene documentación en otro idioma, pregunta cuál prefiere antes de mezclar. Los nombres de carpetas y archivos sugeridos aquí son un ejemplo: si el proyecto ya tiene sus propias carpetas de documentación, respétalas.
+
 ## Paso 1: Ubicar el registro
 
 - Busca una carpeta existente: `docs/decisiones/`, `docs/adr/`, `adr/`, `doc/architecture/decisions/`. Si existe, respeta su formato y numeración.
